@@ -3,11 +3,13 @@
 <OutputType>WinExe</OutputType><TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
 <UseWPF>true</UseWPF><EnableDefaultItems>false</EnableDefaultItems>
 <AssemblyName>Relay</AssemblyName>
+<Version>0.1.0</Version>
 <ApplicationIcon>Source\$(AssemblyName)\$(AssemblyName).ico</ApplicationIcon>
 
 </PropertyGroup>
 <ItemGroup>
   <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  <EmbeddedResource Include="HKGrotesk-OFL.txt;Inter-LICENSE.txt;Notices/*.txt" />
   <Page Include="Theme.xaml" />
   <Compile Include="*.cs;Source\*\*.cs" />
   <Resource Include="*.ttf" />

@@ -16,6 +16,8 @@ partial class Desk : Window
     static string AppsRoot => Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, ".."));
     static string SuiteApp(string name)
     {
+        var portable = Path.Combine(AppContext.BaseDirectory, name.Replace(' ', '-') + ".exe");
+        if (File.Exists(portable)) return portable;
         var sibling = Path.Combine(AppsRoot, name, name + ".exe");
         if (File.Exists(sibling)) return sibling;
         return Path.GetFullPath(Path.Combine(AppsRoot, "..", "..", name.Replace(' ', '-'), "Apps", name, name + ".exe"));
@@ -85,7 +87,7 @@ partial class Desk : Window
         Title = System.Reflection.Assembly.GetExecutingAssembly().GetName().Name;
         testing = args.FirstOrDefault() == "--test";
         if (testing) {
-            var tests = Directory.CreateDirectory(Path.GetFullPath(Path.Combine(AppsRoot, "..", "Tests")));
+            var tests = Directory.CreateDirectory(Path.Combine(Environment.CurrentDirectory, "Tests", Title + "-" + Guid.NewGuid().ToString("N")));
             Directory.SetCurrentDirectory(tests.FullName);
         }
         bool shelf = Title == "DropZone";
