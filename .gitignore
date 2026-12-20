@@ -1,0 +1,12 @@
+bin/
+obj/
+buildtools/
+Documents/
+Apps/
+Tests/
+*.user
+__pycache__/
+.dotnet/
+.nuget/
+
+*.log

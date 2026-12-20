@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup>
+<OutputType>WinExe</OutputType><TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+<UseWPF>true</UseWPF><EnableDefaultItems>false</EnableDefaultItems>
+<AssemblyName>Relay</AssemblyName>
+<ApplicationIcon>Source\$(AssemblyName)\$(AssemblyName).ico</ApplicationIcon>
+
+</PropertyGroup>
+<ItemGroup>
+  <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  <Page Include="Theme.xaml" />
+  <Compile Include="*.cs;Source\*\*.cs" />
+  <Resource Include="*.ttf" />
+  <Resource Include="Source\*\*.ico" Link="%(Filename)%(Extension)" />
+</ItemGroup>
+<ItemGroup>
+  <PackageReference Include="QRCoder" Version="1.7.0" />
+</ItemGroup>
+</Project>
+
+
